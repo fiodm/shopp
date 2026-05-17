@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <title> Shop </title>
+  <link rel="stylesheet" href="style.css">
+
+
+</head>
+<div id="toast" class="toast">Added to cart</div>
+
+<body>
+
+  <div class="header">
+    <div class="logo" onclick="show('home')"> Shop</div>
+
+    <div class="icons">
+      <span onclick="openWishlist()" style="cursor:pointer">
+        ❤️ <span id="favCount">0</span>
+      </span>
+
+      <span onclick="app.render()" style="cursor:pointer">
+        🛒 <span id="count">0</span>
+      </span>
+    </div>
+  </div>
+  <div id="home" class="screen active">
+
+    <div class="hero">
+      <h1> Shop</h1>
+      <p>Best products for you 🔥</p>
+    </div>
+
+    <h2 class="section-title">Categories</h2>
+    <div class="catalog">
+      <div class="cat" onclick="openCategory('phones')">📱 Phones</div>
+      <div class="cat" onclick="openCategory('clothes')">👕 Clothes</div>
+      <div class="cat" onclick="openCategory('toys')">🧸 Toys</div>
+      <div class="cat" onclick="openCategory('gadgets')">⌚ Gadgets</div>
+    </div>
+
+    <h2 class="section-title">🔥 Hot deals</h2>
+    <div class="products-row" id="hot"></div>
+
+    <div class="about">
+      <h2>About us</h2>
+      <p>🚀 Fast delivery</p>
+      <p>💳 Easy payment</p>
+    </div>
+
+  </div>
+
+  <div id="productsScreen" class="screen">
+    <button onclick="show('home')">⬅ Back</button>
+    <div id="products"></div>
+  </div>
+
+  <div id="productPage" class="screen">
+    <button onclick="show('productsScreen')">⬅ Back</button>
+    <div id="productPageContent"></div>
+  </div>
+
+  <div id="wishlistPage" class="screen">
+    <button onclick="show('home')">⬅ Back</button>
+    <h2>❤️ Wishlist</h2>
+    <div id="wishlistItems"></div>
+  </div>
+  <div id="cart" class="screen">
+
+    <button onclick="show('home')">⬅ Back</button>
+
+    <h2 style="text-align:center">🛒 Your Cart</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="order-box">
+      <h3>Checkout</h3>
+
+      <input id="name" placeholder="👤 Your name">
+      <input id="phone" placeholder="📞 Phone">
+      <input id="address" placeholder="📍 Address">
+
+      <button onclick="app.order()">Place Order</button>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
